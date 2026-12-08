@@ -1,0 +1,293 @@
+@startuml
+class ProfileFragment {
+- EditText etFullName
+- FloatingActionButton fabEditProfile
+- boolean isEditMode
+- DatabaseReference profileRef
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void loadProfileData()
+- void saveProfileData()
+- String getSnapshotString(DataSnapshot,String)
+- void toggleFields(boolean)
+}
+
+
+class NotificationFragment {
+- TextView tvActiveScheduleTitle
+- RelativeLayout timelineContainer
+- TextView[] dayTabs
+- int selectedDayInt
+- int START_HOUR
+- int END_HOUR
+- int HOUR_HEIGHT_DP
+- int hourHeightPx
+- String currentUserId
+- DatabaseReference databaseReference
+- Schedule activeSchedule
+- List<Lesson> activeLessons
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
++ void onClick(View)
+- void updateDayUI(TextView)
+- void loadActiveSchedule()
+- void drawTimelineBackground()
+- void drawConfirmedLessonsOnTimeline()
+- void addCourseBlockUI(EventBlock)
+}
+
+
+class HomeFragment {
+- ListView listView
+- ScheduleAdapter adapter
+- ArrayList<Schedule> fullScheduleList
+- ArrayList<Schedule> displayScheduleList
+- FloatingActionButton btnAdd
+- EditText etSearch
+- DatabaseReference databaseReference
+- String currentUserId
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+- void filterSchedules(String)
+- void toggleActiveSchedule(Schedule)
+- void showDeleteDialog(Schedule)
++ void onClick(View)
+- void showAddScheduleDialog()
++ void onDataChange(DataSnapshot)
++ void onCancelled(DatabaseError)
+}
+
+
+class AddCourseActivity {
+- String scheduleId
+- DatabaseReference databaseReference
+- EditText etCourseTitle
+- Spinner spinnerLessonType
+- LinearLayout layoutOptionsContainer
+- String selectedColorHex
+# void onCreate(Bundle)
+- void setupColorSelection()
+- void addTimeOptionRow()
+- void showTimePicker(TextView)
+- void saveCourseToFirebase()
+}
+
+
+class ClassTimerService {
+- {static} String CHANNEL_ID
+- {static} int NOTIFICATION_ID
+- CountDownTimer countDownTimer
+- NotificationManager notificationManager
+- NotificationCompat.Builder notificationBuilder
++ void onCreate()
++ int onStartCommand(Intent,int,int)
+- void startForegroundServiceWithNotification(String)
+- void startCountdown(long,String)
+- void stopTimerAndService()
+- void createNotificationChannel()
++ IBinder onBind(Intent)
++ void onDestroy()
+}
+
+
+class MainActivity {
+~ TextView txt
+~ SharedPreferences sp
+~ BottomNavigationView bottomNavigationView
+~ HomeFragment homeFragment
+~ NotificationFragment notificationFragment
+~ SettingsFragment settingsFragment
+~ ProfileFragment profileFragment
+# void onCreate(Bundle)
+}
+
+
+class EventBlock {
++ String lessonId
++ String courseName
++ String colorHex
++ int startMins
++ int endMins
++ int startHour
++ int startMinute
++ int endHour
++ int endMinute
++ boolean isOption
++ int column
++ int maxColumns
+}
+
+class SplashActivity {
+- Handler handler
+~ SharedPreferences sp
+# void onCreate(Bundle)
+}
+
+
+class loginActivity {
+~ TextInputEditText editEmail
+~ Button btnSignIn
+~ CheckBox cbRemember
+~ FirebaseAuth firebaseAuth
+~ SharedPreferences sp
+# void onCreate(Bundle)
++ void onClick(View)
+}
+
+
+class SettingsFragment {
+- TextView tvUserEmail
+- TextView btnLogout
+- TextView btnHelp
+- TextView btnAbout
+- Switch switchNotifications
+- SharedPreferences sp
++ View onCreateView(LayoutInflater,ViewGroup,Bundle)
+}
+
+
+class AlarmHelper {
++ {static} void scheduleAlarmsForActiveSchedule(Context,Schedule)
+}
+
+class Schedule {
+- String scheduleId
+- String userId
+- String title
+- boolean isCurrentActive
+- HashMap<String,Lesson> lessons
+- long lastUpdated
++ String getScheduleId()
++ void setScheduleId(String)
++ String getUserId()
++ void setUserId(String)
++ String getTitle()
++ void setTitle(String)
++ boolean isCurrentActive()
++ void setCurrentActive(boolean)
++ HashMap<String,Lesson> getLessons()
++ void setLessons(HashMap<String,Lesson>)
++ long getLastUpdated()
++ void setLastUpdated(long)
+}
+
+
+class Lesson {
+- String id
+- String courseName
+- String lessonType
+- String colorHex
+- boolean isConfirmed
+- boolean notificationEnabled
+- List<TimeSlot> scheduleOptions
++ String getId()
++ void setId(String)
++ String getCourseName()
++ void setCourseName(String)
++ String getLessonType()
++ void setLessonType(String)
++ String getColorHex()
++ void setColorHex(String)
++ boolean isConfirmed()
++ void setConfirmed(boolean)
++ boolean isNotificationEnabled()
++ void setNotificationEnabled(boolean)
++ List<TimeSlot> getScheduleOptions()
++ void setScheduleOptions(List<TimeSlot>)
+}
+
+
+class ScheduleAdapter {
+- Context context
+- List<Schedule> scheduleList
+- OnScheduleActionListener actionListener
++ View getView(int,View,ViewGroup)
+}
+
+
+interface ScheduleAdapter$OnScheduleActionListener {
+~ void onDeleteClick(Schedule)
+~ void onActiveToggleClick(Schedule)
+}
+
+class NotificationReceiver {
+- {static} String CHANNEL_ID
++ void onReceive(Context,Intent)
+}
+
+
+class EditScheduleActivity {
+- String scheduleId
+- DatabaseReference databaseReference
+- TextView tvEditScheduleTitle
+- FloatingActionButton fabAction
+- LinearLayout layoutCourseList
+- ScrollView layoutTimelineView
+- RelativeLayout timelineContainer
+- LinearLayout containerCourseItems
+- EditText etSearchCourse
+- TextView[] dayTabs
+- int selectedDayInt
+- int START_HOUR
+- int END_HOUR
+- int HOUR_HEIGHT_DP
+- int hourHeightPx
+- List<Lesson> currentLessons
+# void onCreate(Bundle)
++ void onClick(View)
+- void updateDayUI(TextView)
+- void drawCourseList(String)
+- void drawTimelineBackground()
+- void drawAllLessonsOnTimeline()
+- void addCourseBlockUI(EventBlock)
+- boolean isCollidingWithConfirmed(EventBlock)
+- void confirmCourseInFirebase(EventBlock)
+- void loadScheduleData()
+}
+
+
+class SignUpActivity {
+~ TextInputEditText editEmail
+~ Button btnSignIn
+~ FirebaseAuth firebaseAuth
+# void onCreate(Bundle)
++ void onClick(View)
+}
+
+
+class TimeSlot {
+- int dayOfWeek
+- String startTime
+- String endTime
+- String location
++ int getDayOfWeek()
++ void setDayOfWeek(int)
++ String getStartTime()
++ void setStartTime(String)
++ String getEndTime()
++ void setEndTime(String)
++ String getLocation()
++ void setLocation(String)
+}
+
+
+
+
+Fragment <|-- ProfileFragment
+OnClickListener <|.. NotificationFragment
+Fragment <|-- NotificationFragment
+OnClickListener <|.. HomeFragment
+ValueEventListener <|.. HomeFragment
+Fragment <|-- HomeFragment
+AppCompatActivity <|-- AddCourseActivity
+Service <|-- ClassTimerService
+AppCompatActivity <|-- MainActivity
+AppCompatActivity <|-- SplashActivity
+OnClickListener <|.. loginActivity
+AppCompatActivity <|-- loginActivity
+Fragment <|-- SettingsFragment
+ArrayAdapter <|-- ScheduleAdapter
+ScheduleAdapter +.. ScheduleAdapter$OnScheduleActionListener
+BroadcastReceiver <|-- NotificationReceiver
+OnClickListener <|.. EditScheduleActivity
+AppCompatActivity <|-- EditScheduleActivity
+OnClickListener <|.. SignUpActivity
+AppCompatActivity <|-- SignUpActivity
+@enduml

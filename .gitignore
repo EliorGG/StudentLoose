@@ -1,0 +1,30 @@
+# Android Studio and Gradle
+*.iml
+.gradle/
+.idea/
+local.properties
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+# Local Firebase configuration and signing credentials
+google-services.json
+*.jks
+*.keystore
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# Local project archive contains Firebase configuration
+/app/StudentLoose.zip
+
+# Keep the Gradle wrapper in version control
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat

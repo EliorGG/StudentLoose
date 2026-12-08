@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6F9"
+    android:layoutDirection="ltr">
+
+    <View
+        android:id="@+id/headerBackground"
+        android:layout_width="match_parent"
+        android:layout_height="110dp"
+        android:background="#3D5AFE" />
+
+    <TextView
+        android:id="@+id/tvActiveScheduleTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginHorizontal="16dp"
+        android:text="No Active Schedule"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvActiveScheduleTitle"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="4dp"
+        android:text="Your alerts and upcoming classes"
+        android:textColor="#BBDEFB"
+        android:textSize="14sp" />
+
+    <LinearLayout
+        android:id="@+id/layoutDaysOfWeekNotif"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_below="@id/headerBackground"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginTop="-20dp"
+        android:background="@drawable/bg_rounded_white"
+        android:elevation="4dp"
+        android:orientation="horizontal"
+        android:weightSum="6">
+
+        <TextView android:id="@+id/tabSunNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Sun" android:textColor="#3D5AFE" android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tabMonNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Mon" android:textColor="#757575" android:textSize="16sp" />
+        <TextView android:id="@+id/tabTueNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Tue" android:textColor="#757575" android:textSize="16sp" />
+        <TextView android:id="@+id/tabWedNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Wed" android:textColor="#757575" android:textSize="16sp" />
+        <TextView android:id="@+id/tabThuNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Thu" android:textColor="#757575" android:textSize="16sp" />
+        <TextView android:id="@+id/tabFriNotif" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:text="Fri" android:textColor="#757575" android:textSize="16sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutDaysOfWeekNotif"
+        android:layout_marginTop="8dp"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <RelativeLayout
+            android:id="@+id/timelineContainerNotif"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="100dp">
+        </RelativeLayout>
+    </ScrollView>
+
+</RelativeLayout>
